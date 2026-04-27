@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse: The Work-Life RPG</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header card">
+        <h1>Pulse: The Work-Life RPG</h1>
+        <p>Level your focus. Protect your energy.</p>
+      </header>
+
+      <section class="card">
+        <div class="stat-row">
+          <span>Energy</span>
+          <strong id="energyValue">80%</strong>
+        </div>
+        <div class="energy-track" aria-label="Energy gauge">
+          <div id="energyFill" class="energy-fill" style="width: 80%"></div>
+        </div>
+        <div class="status-grid">
+          <div>
+            <span class="label">Mode</span>
+            <strong id="currentMode">Neutral</strong>
+          </div>
+          <div>
+            <span class="label">Coins</span>
+            <strong id="coinsValue">0</strong>
+          </div>
+          <div>
+            <span class="label">Daily Streak</span>
+            <strong>Coming Soon</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Focus Quests</h2>
+        <form id="questForm" class="quest-form">
+          <input id="questInput" type="text" maxlength="120" placeholder="Add a focus quest..." required />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="questList" class="quest-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Hard-Stop Protocol</h2>
+        <div class="settings-row">
+          <label for="endOfDayTime">End of Day</label>
+          <input id="endOfDayTime" type="time" value="18:00" />
+        </div>
+        <div class="settings-row">
+          <label for="hardStopToggle">Hard-Stop Enabled</label>
+          <label class="switch">
+            <input id="hardStopToggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <button id="resetDayBtn" class="danger" type="button">Reset Day</button>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
