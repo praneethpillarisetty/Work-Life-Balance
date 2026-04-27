@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Pulse: The Work-Life RPG",
+  "description": "A gamified work-life balance dashboard with energy tracking, focus quests, and a friendly hard-stop reminder.",
+  "version": "1.0.0",
+  "action": {
+    "default_title": "Pulse: The Work-Life RPG",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms",
+    "idle"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
